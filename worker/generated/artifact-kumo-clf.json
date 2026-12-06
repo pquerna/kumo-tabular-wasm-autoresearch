@@ -1,0 +1,14 @@
+{
+  "format": "KTEDGE01",
+  "variant": "clf",
+  "variant_id": 1,
+  "task": "classification",
+  "out_channels": 10,
+  "key": "kumo-small-clf.bin",
+  "bytes": 29172288,
+  "sha256": "119fc466cee886d5412739f5201fe4408e8a51399395c16f288a2d2408fe64bc",
+  "source_repo": "nvidia/Kumo-Tabular",
+  "source_revision": "3c3e10bbdb590ace29e7026847f92db3c603096d",
+  "source_file": "small/classifier.pt",
+  "source_sha256": "1ff91f484e19021aaf7d9eff6cc07e6d95a60b4aaad473e83e2ab2c3bfd2b617"
+}

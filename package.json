@@ -1,0 +1,20 @@
+{
+  "name": "kumo-tabular-wasm-autoresearch",
+  "version": "0.1.0",
+  "description": "Specialized WebAssembly SIMD128 inference engine running NVIDIA Kumo-Tabular-Small (classifier + 999-quantile regressor) resident inside a single 128 MiB Cloudflare Worker.",
+  "license": "Apache-2.0",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "build": "bash scripts/build.sh",
+    "pack": "bash scripts/pack.sh",
+    "test": "node --test tests/*.test.mjs",
+    "serve:clf": "workerd serve workerd.clf.capnp",
+    "serve:reg": "workerd serve workerd.reg.capnp",
+    "eval": "bash scripts/eval.sh"
+  },
+  "devDependencies": {
+    "workerd": "1.20261201.1"
+  }
+}

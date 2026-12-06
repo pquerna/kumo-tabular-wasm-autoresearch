@@ -1,0 +1,20 @@
+[package]
+name = "kumo-tabular-edge"
+version = "0.1.0"
+edition = "2024"
+publish = false
+
+[features]
+default = ["clf"]
+clf = []
+reg = []
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[profile.release]
+opt-level = 3
+lto = true
+panic = "abort"
+codegen-units = 1
+strip = true

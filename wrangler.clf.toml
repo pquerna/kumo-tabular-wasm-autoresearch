@@ -1,0 +1,13 @@
+name = "kumo-tabular-small-clf"
+main = "worker/src/index-clf.mjs"
+compatibility_date = "2026-12-01"
+# Keep unauthenticated public endpoints off by default. Use Service Bindings.
+workers_dev = false
+preview_urls = false
+
+[limits]
+cpu_ms = 30000
+
+[[r2_buckets]]
+binding = "ARTIFACTS"
+bucket_name = "kumo-tabular-artifacts"

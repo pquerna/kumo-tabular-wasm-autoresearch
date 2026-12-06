@@ -1,0 +1,14 @@
+{
+  "format": "KTEDGE01",
+  "variant": "reg",
+  "variant_id": 2,
+  "task": "regression",
+  "out_channels": 999,
+  "key": "kumo-small-reg.bin",
+  "bytes": 31190192,
+  "sha256": "47b54596fa29e92b2b3c0ba5936f3cbfb644d6802feed52db7a7a867a04c1437",
+  "source_repo": "nvidia/Kumo-Tabular",
+  "source_revision": "3c3e10bbdb590ace29e7026847f92db3c603096d",
+  "source_file": "small/regressor.pt",
+  "source_sha256": "fc672f536501d64356036050ac2acea7e46927f7b9ad38366abe048f88e7d423"
+}

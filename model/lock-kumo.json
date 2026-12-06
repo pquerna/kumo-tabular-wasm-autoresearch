@@ -1,0 +1,26 @@
+{
+  "repo": "nvidia/Kumo-Tabular",
+  "tag": "v1.0.1",
+  "revision": "3c3e10bbdb590ace29e7026847f92db3c603096d",
+  "reference_library": "structured-data-models==0.3.0",
+  "license_code": "Apache-2.0",
+  "license_weights": "OpenMDW-1.1",
+  "models": {
+    "clf": {
+      "variant_id": 1,
+      "task": "classification",
+      "out_channels": 10,
+      "file": "small/classifier.pt",
+      "sha256": "1ff91f484e19021aaf7d9eff6cc07e6d95a60b4aaad473e83e2ab2c3bfd2b617",
+      "artifact": "kumo-small-clf.bin"
+    },
+    "reg": {
+      "variant_id": 2,
+      "task": "regression",
+      "out_channels": 999,
+      "file": "small/regressor.pt",
+      "sha256": "fc672f536501d64356036050ac2acea7e46927f7b9ad38366abe048f88e7d423",
+      "artifact": "kumo-small-reg.bin"
+    }
+  }
+}

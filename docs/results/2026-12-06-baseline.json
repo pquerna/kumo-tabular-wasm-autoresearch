@@ -1,0 +1,159 @@
+{
+  "quality": {
+    "clf_mean_abs_prob_diff": 0.0009053937288054258,
+    "clf_max_abs_prob_diff": 0.01398281859054562,
+    "clf_core_mean_brier_delta": -0.0002796866453481515,
+    "clf_core_max_brier_delta": 0.0004482724884959516,
+    "reg_core_max_pinball_rel_pct": -0.00024447169434289775,
+    "reg_core_max_mase_delta": -0.00023125762312260656,
+    "peak_linear_bytes": 49807360,
+    "cases": {
+      "graft_mesh_pass_normal": {
+        "mean_abs_diff": 0.000759,
+        "max_abs_diff": 0.002149,
+        "brier_delta": 0.000147,
+        "timing_ms": 4440
+      },
+      "graft_mesh_pass_shifted": {
+        "mean_abs_diff": 0.001866,
+        "max_abs_diff": 0.003475,
+        "brier_delta": -0.000383,
+        "timing_ms": 4239
+      },
+      "graft_revert_risk": {
+        "mean_abs_diff": 0.00273,
+        "max_abs_diff": 0.011498,
+        "brier_delta": 0.000448,
+        "timing_ms": 4056
+      },
+      "graft_ci_duration_eta": {
+        "pinball_rel_pct": -0.203,
+        "mase_delta": -0.001307,
+        "timing_ms": 2803
+      },
+      "graft_merge_queue_eta": {
+        "pinball_rel_pct": -0.0002,
+        "mase_delta": -0.000231,
+        "timing_ms": 2423
+      },
+      "public_breast_cancer": {
+        "mean_abs_diff": 0.000103,
+        "max_abs_diff": 0.001594,
+        "brier_delta": 5.8e-05,
+        "timing_ms": 4238
+      },
+      "public_wine": {
+        "mean_abs_diff": 0.000528,
+        "max_abs_diff": 0.008292,
+        "brier_delta": -0.000757,
+        "timing_ms": 1262
+      },
+      "public_digits_10class": {
+        "mean_abs_diff": 0.000236,
+        "max_abs_diff": 0.013983,
+        "brier_delta": -0.001449,
+        "timing_ms": 7200
+      },
+      "public_diabetes": {
+        "pinball_rel_pct": -0.2731,
+        "mase_delta": -0.001863,
+        "timing_ms": 2136
+      },
+      "edge_clf_cold_start_25": {
+        "mean_abs_diff": 0.001409,
+        "max_abs_diff": 0.005318,
+        "brier_delta": 0.000743,
+        "timing_ms": 253
+      },
+      "edge_clf_nan_const_unseen_outliers": {
+        "mean_abs_diff": 0.000481,
+        "max_abs_diff": 0.002032,
+        "brier_delta": 0.000124,
+        "timing_ms": 254
+      },
+      "public_iris_3class": {
+        "mean_abs_diff": 3.6e-05,
+        "max_abs_diff": 0.000558,
+        "brier_delta": -2.2e-05,
+        "timing_ms": 708
+      },
+      "edge_reg_nan_const_unseen": {
+        "pinball_rel_pct": 7.6093,
+        "mase_delta": 0.000315,
+        "timing_ms": 270
+      }
+    },
+    "passed": true
+  },
+  "bench": {
+    "composite_ms": 2827.54,
+    "peak_linear_bytes": 78512128,
+    "mem_ok": true,
+    "workloads": {
+      "clf_64x16": {
+        "median_ms": 727.0,
+        "min_ms": 726.0,
+        "max_ms": 728.0,
+        "mad_ms": 1.0,
+        "peak_linear_bytes": 49807360
+      },
+      "reg_64x16": {
+        "median_ms": 1001.0,
+        "min_ms": 761.0,
+        "max_ms": 1096.0,
+        "mad_ms": 95.0,
+        "peak_linear_bytes": 40239104
+      },
+      "clf_128x24": {
+        "median_ms": 1867.0,
+        "min_ms": 1832.0,
+        "max_ms": 1943.0,
+        "mad_ms": 35.0,
+        "peak_linear_bytes": 49807360
+      },
+      "reg_128x24": {
+        "median_ms": 1869.0,
+        "min_ms": 1800.0,
+        "max_ms": 1945.0,
+        "mad_ms": 69.0,
+        "peak_linear_bytes": 40239104
+      },
+      "clf_256x32": {
+        "median_ms": 4294.0,
+        "min_ms": 4135.0,
+        "max_ms": 4609.0,
+        "mad_ms": 159.0,
+        "peak_linear_bytes": 49807360
+      },
+      "reg_256x32": {
+        "median_ms": 4266.0,
+        "min_ms": 4170.0,
+        "max_ms": 4280.0,
+        "mad_ms": 14.0,
+        "peak_linear_bytes": 45744128
+      },
+      "clf_512x32": {
+        "median_ms": 8908.0,
+        "min_ms": 8661.0,
+        "max_ms": 9805.0,
+        "mad_ms": 247.0,
+        "peak_linear_bytes": 50921472
+      },
+      "reg_512x32": {
+        "median_ms": 8376.0,
+        "min_ms": 8355.0,
+        "max_ms": 9115.0,
+        "mad_ms": 21.0,
+        "peak_linear_bytes": 56688640
+      },
+      "clf_512x64_env": {
+        "timing_ms": 14333,
+        "peak_linear_bytes": 70451200
+      },
+      "reg_512x64_env": {
+        "timing_ms": 14665,
+        "peak_linear_bytes": 78512128
+      }
+    }
+  }
+}
