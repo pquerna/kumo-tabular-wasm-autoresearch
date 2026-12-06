@@ -29,25 +29,25 @@ DEFAULT_PORT="8787"
 sed \
   -e "s/127.0.0.1:${DEFAULT_PORT}/127.0.0.1:${PORT}/g" \
   -e 's|embed "worker/|embed "../../worker/|g' \
+  -e 's|const config :Workerd.Config = (|const config :Workerd.Config = (\n  v8Flags = ["--perf-prof", "--perf-prof-unwinding-info"],|' \
   "workerd.${VARIANT}.capnp" > "$CFG"
 
 PERF_RAW="$OUT_DIR/${VARIANT}-perf.data"
 PERF_JIT="$OUT_DIR/${VARIANT}-perf.data.jitted"
 TOP_TXT="$OUT_DIR/${VARIANT}-top.txt"
 
-rm -f "$PERF_RAW" "$PERF_JIT" jit-*.dump
+rm -f "$PERF_RAW" "$PERF_JIT" jit-*.dump jitted-*.so isolate-*-v8.log
 
 # Launch workerd with V8 perf-prof under Linux perf record
 perf record -F 4000 -k mono -o "$PERF_RAW" -- \
   ./node_modules/.bin/workerd serve "$CFG" \
-  --experimental-v8-flags="--perf-prof --perf-prof-unwinding-info" \
   >"$OUT_DIR/${VARIANT}-workerd.log" 2>&1 &
 PERF_PID=$!
 
 cleanup() {
   kill -INT "$PERF_PID" 2>/dev/null || true
   wait "$PERF_PID" 2>/dev/null || true
-  rm -f "$CFG"
+  rm -f "$CFG" jit-*.dump jitted-*.so isolate-*-v8.log
 }
 trap cleanup EXIT
 
@@ -73,10 +73,10 @@ PY
 
 kill -INT "$PERF_PID" 2>/dev/null || true
 wait "$PERF_PID" 2>/dev/null || true
-trap - EXIT
-rm -f "$CFG"
 
 perf inject -j -i "$PERF_RAW" -o "$PERF_JIT"
 perf report -i "$PERF_JIT" --stdio --percent-limit 0.5 --no-children > "$TOP_TXT"
+rm -f "$CFG" jit-*.dump jitted-*.so isolate-*-v8.log
+trap - EXIT
 head -n 45 "$TOP_TXT"
 echo "Full report written to $TOP_TXT"
