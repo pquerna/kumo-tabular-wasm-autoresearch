@@ -26,7 +26,7 @@ build_target() {
     --no-default-features --features "$feat"
   cp engine/target/wasm32-unknown-unknown/release/kumo_tabular_edge.wasm "worker/generated/${out}"
   if [[ -n "$WASM_OPT_BIN" && -x "$WASM_OPT_BIN" ]]; then
-    "$WASM_OPT_BIN" -Os -ocimfs 1 \
+    "$WASM_OPT_BIN" -O3 -ocimfs 1 --converge \
       --enable-simd --enable-relaxed-simd --enable-bulk-memory --enable-sign-ext \
       --enable-mutable-globals --enable-nontrapping-float-to-int \
       "worker/generated/${out}" -o "worker/generated/${out}.opt"

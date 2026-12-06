@@ -4,7 +4,7 @@ Specialized, zero-dependency **Rust/WebAssembly SIMD128** inference engine runni
 
 - **Zero GPUs, zero containers, zero Python at runtime, zero 4-bit quantization.**
 - **Zero synthetic/heuristic fallback:** missing weights, corrupt SHA-256, invalid inputs, or non-finite outputs fail loudly with explicit HTTP 4xx/5xx errors.
-- **Unified Rust engine** (`engine/src/kumo_tabular.rs`) compiled via feature flags (`--features clf` / `--features reg`) into `58–64 KiB` WASM binaries with compile-time verified `KTEDGE01` offsets.
+- **Unified Rust engine** (`engine/src/kumo_tabular.rs`) compiled via feature flags (`--features clf` / `--features reg`) into `~191–194 KiB` (`+simd128,+relaxed-simd`) WASM binaries with compile-time verified `KTEDGE01` offsets.
 - **Exact Gate 0 numerical parity** with upstream PyTorch FP32 (`structured-data-models==0.3.0`) on the locked `graft`-shaped SDLC + public + edge-case corpus (`eval/corpus-lock.json`, `eval/reference-lock.json`).
 
 ## Provenance & Licensing
@@ -41,4 +41,4 @@ bash scripts/profile.sh clf 12
 - `POST /predict`: Single-table in-context prediction (`classification` or 999-quantile `regression`).
 - `POST /predict:batch`: Sequential batch of up to 16 requests inside one warm isolate.
 
-See [`docs/handoff.md`](docs/handoff.md) for the full architecture specification and [`docs/model-artifact.md`](docs/model-artifact.md) for the `KTEDGE01` binary layout.
+See [`docs/handoff.md`](docs/handoff.md) for the full architecture specification, [`docs/model-artifact.md`](docs/model-artifact.md) for the `KTEDGE01` binary layout, and [`docs/results/2026-12-06-kumo-optimization.md`](docs/results/2026-12-06-kumo-optimization.md) for the optimization, parity, and Zen 5 hardware roofline qualification receipt.

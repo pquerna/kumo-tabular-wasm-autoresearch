@@ -1,7 +1,8 @@
-//! Core math & SIMD128 kernels for Kumo-Tabular-Small.
+//! Core math, WASM SIMD128, and `+relaxed-simd` kernels for Kumo-Tabular-Small.
 //!
-//! Baseline implementation: exact Gate 0 Q8_G64 (int8 weights x f32 activations)
-//! with WASM SIMD128 vectorization and portable scalar fallback for `cargo test`.
+//! Implements in-place `Q8_BLK4` + `2u7` `QuantTile` (`i32x4_relaxed_dot_i8x16_i7x16_add`,
+//! with `i16` parity fallback), pre-decoded FP16->FP32 `4out` dense kernels, head-major SDPA,
+//! SIMD norms/nonlinearities, and portable scalar fallbacks for native `cargo test`.
 
 use crate::layout::{MAX_ROWS, Q8Ref};
 
